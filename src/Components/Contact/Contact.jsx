@@ -1,5 +1,4 @@
 import { useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
 import './Contact.css';
 import theme_pattern from '../../assets/theme_pattern.svg';
 import mail_icon from '../../assets/mail_icon.svg';
@@ -7,54 +6,8 @@ import location_icon from '../../assets/location_icon.svg';
 import call_icon from '../../assets/call_icon.svg';
 
 const Contact = () => {
-  const [captchaToken, setCaptchaToken] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
 
-  const handleCaptcha = (value) => {
-    // value is the token returned by Google
-    if (value) {
-      setCaptchaToken(value);
-    } else {
-      setCaptchaToken(null);
-    }
-  };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!captchaToken) {
-      alert("⚠️ Please verify the reCAPTCHA!");
-      return;
-    }
-
-    setSubmitting(true);
-
-    try {
-      // Send token to your backend for verification
-      const res = await fetch("/api/verify-recaptcha", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: captchaToken })
-      });
-
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        alert("✅ Form submitted successfully!");
-        // yahan apka API call / form processing hogi
-      } else {
-        alert("❌ reCAPTCHA verification failed. Try again.");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("❌ Server error while verifying reCAPTCHA.");
-    } finally {
-      setSubmitting(false);
-      // Reset captcha widget (optional)
-      // if you keep a ref to ReCAPTCHA you can call recaptchaRef.current.reset()
-      setCaptchaToken(null);
-    }
-  };
 
   return (
     <div className='contact'>
@@ -84,7 +37,7 @@ const Contact = () => {
         </div>
 
         {/* FORM */}
-        <form className='contact-right' onSubmit={handleSubmit}>
+        <form className='contact-right' >
           <label>Your Name</label>
           <input type='text' placeholder='Enter your name' name='name' />
 
@@ -94,15 +47,11 @@ const Contact = () => {
           <label>Write your message here</label>
           <textarea name="message" rows="8" placeholder='Enter your message'></textarea>
 
-          {/* Google reCAPTCHA (replace SITE_KEY with your actual site key) */}
-          <ReCAPTCHA
-            sitekey="6Lcxc8MrAAAAAC2ocZuB1bZtK81tVQpCXvWuIZBo"
-            RECAPTCHA_SECRET="6Lcxc8MrAAAAAI91H7lBU2WHDYt-TA7WtsFxDbbp"
-            onChange={handleCaptcha}
-          />
 
-          <button type='submit' className="contact-submit" disabled={submitting}>
-            {submitting ? "Submitting..." : "Submit now"}
+
+
+          <button type='submit' className="contact-submit">
+            Submit
           </button>
         </form>
       </div>
