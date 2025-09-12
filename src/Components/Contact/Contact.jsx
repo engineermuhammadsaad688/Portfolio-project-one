@@ -7,10 +7,31 @@ import call_icon from '../../assets/call_icon.svg';
 
 const Contact = () => {
 
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
 
+    formData.append("access_key", "03c0aa5d-827e-4b64-95fe-714a0929ce06");
+
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: json
+    }).then((res) => res.json());
+
+    if (res.success) {
+      alert(res.message);
+    }
+  };
 
   return (
-    <div className='contact'>
+    <div id="contact" className='contact'>
       <div className="contact-title">
         <h1>Get in touch</h1>
         <img src={theme_pattern} alt="theme" />
@@ -19,10 +40,7 @@ const Contact = () => {
         <div className="contact-left">
           <h1>Let's talk</h1>
           <p>
-            I'm currently avaliable to take on new projects, so feel free to
-            send me a message about anything that you want me to work on. You
-            can contact anytime.
-          </p>
+            I'm currently avaliable to take on new projects, so feel free tosend me a message about anything that you want me to work on. You can contact anytime.</p>
           <div className="contact-details">
             <div className="contact-detail">
               <img src={mail_icon} alt="mail" /> <p>greatstackdev@gmail.com</p>
@@ -35,9 +53,7 @@ const Contact = () => {
             </div>
           </div>
         </div>
-
-        {/* FORM */}
-        <form className='contact-right' >
+        <form onSubmit={onSubmit} className='contact-right' >
           <label>Your Name</label>
           <input type='text' placeholder='Enter your name' name='name' />
 
@@ -46,10 +62,6 @@ const Contact = () => {
 
           <label>Write your message here</label>
           <textarea name="message" rows="8" placeholder='Enter your message'></textarea>
-
-
-
-
           <button type='submit' className="contact-submit">
             Submit
           </button>
