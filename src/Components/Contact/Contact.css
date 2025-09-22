@@ -4,71 +4,55 @@
     align-items: center;
     justify-content: center;
     gap: 80px;
-    margin: 80px 170px;
-
-}
-
-.contact-title {
-    position: relative;
-}
-
-.contact-title h1 {
-    padding: 0px 30px;
-    font-size: 80px;
-    font-weight: 600;
-}
-
-.contact-title img {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: -1;
+    margin: 80px 10%
 }
 
 .contact-section {
+    width: 100%;
     display: flex;
-    gap: 150px;
-
+    justify-content: space-between;
+    gap: 30px
 }
 
 .contact-left {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-
-
-
+    gap: 20px;
+    flex-basis: 40%
 }
 
 .contact-left h1 {
     font-size: 50px;
     font-weight: 700;
-    background: linear-gradient(270deg, #DF8908 80%, #B415FF 100%);
+    background: linear-gradient(270deg,#DF8908 80%,#B415FF 100%);
     background-clip: text;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: transparent
 }
 
 .contact-left p {
     max-width: 550px;
-    color: #D8D8D8;
-    font-size: 20px;
-    line-height: 35px;
-
+    color: #d8d8d8;
+    font-size: 16px;
+    line-height: 25px
 }
 
 .contact-details {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    font-size: 22px;
-    color: #D8D8D8;
+    gap: 25px;
+    color: #d8d8d8;
+    font-size: 22px
 }
 
 .contact-detail {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px
+}
+
+.contact-detail img {
+    width: 25px
 }
 
 .contact-right {
@@ -76,41 +60,69 @@
     display: flex;
     flex-direction: column;
     align-items: start;
-    gap: 15px;
+    gap: 15px
 }
 
 .contact-right label {
-    font-size: 22px;
-    color: #D8D8D8;
-    font-weight: 500;
+    color: #d8d8d8
 }
 
-.contact-right input,
-.contact-right textarea {
+.contact-right input,.contact-right textarea {
     border: none;
-    width: 550px;
+    width: 100%;
     padding: 18px 0 18px 20px;
     border-radius: 4px;
     background: #32323c;
     color: #a0a0a0;
     font-family: Outfit;
-    font-size: 18px;
+    font-size: 18px
 }
 
 .contact-submit {
     border: none;
-        padding: 20px 60px;
-    color: white;
+    color: #fff;
     border-radius: 50px;
-    background: linear-gradient(264deg, #DF8908 -5.09%, #B415FF 106.28%);
-     font-size: 16px;
-     margin-bottom: 50px;
+    background: linear-gradient(264deg,#DF8908 -5.09%,#B415FF 106.28%);
+    font-size: 18px;
+    padding: 18px 40px;
+    margin-top: 15px;
     cursor: pointer;
-    transition: .5s;
-    
+    transition: .3s
 }
+
 .contact-submit:hover {
     transform: scale(1.1);
-    transition: 0.3s;
-    
+    transition: .3s
+}
+
+@media (max-width: 768px) {
+    .contact {
+        gap:40px;
+        margin: 50px 6%;
+        align-items: start
+    }
+
+    .contact-section {
+        flex-direction: column
+    }
+
+    .contact-left h1 {
+        font-size: 35px
+    }
+
+    .contact-detail {
+        gap: 12px
+    }
+
+    .contact-detail img {
+        width: 20px
+    }
+
+    .contact-left {
+        margin-bottom: 30px
+    }
+
+    .contact-right label {
+        font-size: 14px
+    }
 }
