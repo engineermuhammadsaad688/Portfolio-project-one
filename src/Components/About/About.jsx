@@ -1,5 +1,4 @@
 import './About.css'
-import theme_pattern from '../../assets/theme_pattern.svg'
 import profile_img from '../../assets/about_profile.svg'
 
 const About = () => {
@@ -7,7 +6,6 @@ const About = () => {
         <div id='about' className='about'>
             <div className="title-box">
                 <h1>About me</h1>
-                <img src={theme_pattern} alt="Background theme pattern" />
             </div>
 
             <div className="about-sections">

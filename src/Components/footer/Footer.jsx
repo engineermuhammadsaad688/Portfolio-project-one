@@ -1,6 +1,5 @@
 import React from 'react'
 import './Footer.css'
-import footer_logo from '../../assets/footer_logo.svg'
 import user_icon from '../../assets/user_icon.svg'
 
 const Footer = () => {
@@ -8,7 +7,6 @@ const Footer = () => {
     <div id='footer' class="footer">
       <div class="footer-top">
         <div class="footer-top-left">
-          <img src={footer_logo} alt="" />
           <p>I am a frontend developer from, USA with 10 years of experience in companies like Microsoft, Tesla and Apple.</p>
         </div>
         <div className="footer-top-right">

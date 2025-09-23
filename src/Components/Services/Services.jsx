@@ -8,7 +8,6 @@ const Services = () => {
     <div id='services' className='services'>
       <div className="title-box">
         <h1>My Services</h1>
-        <img src={theme_pattern}/>
       </div>
       <div className="services-container">
         {Services_Data.map((service, index) => {
